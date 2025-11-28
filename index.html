@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Arya — Underground Profile</title>
+<title>Kaydenzo — Underground Profile</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
@@ -13,7 +13,7 @@ body {
   background: #000;
   font-family: "Courier New", monospace;
   color: #00ff9c;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 /* ===== MATRIX BACKGROUND ===== */
@@ -28,13 +28,13 @@ canvas {
 
 /* ===== GLITCH NAME ===== */
 .glitch {
-  font-size: 48px;
+  font-size: 50px;
   text-align: center;
   font-weight: bold;
-  margin-top: 60px;
+  margin-top: 70px;
   position: relative;
   color: #00ff9c;
-  text-shadow: 0 0 10px #00ff9c;
+  text-shadow: 0 0 12px #00ff9c;
 }
 .glitch:before,
 .glitch:after {
@@ -56,23 +56,19 @@ canvas {
   animation: glitch2 1s infinite linear alternate-reverse;
 }
 
+/* ===== GLITCH ANIMATIONS ===== */
 @keyframes glitch1 {
   0% { clip: rect(0, 9999px, 30px, 0); }
-  25% { clip: rect(20px, 9999px, 60px, 0); }
-  50% { clip: rect(50px, 9999px, 90px, 0); }
   100% { clip: rect(70px, 9999px, 140px, 0); }
 }
-
 @keyframes glitch2 {
   0% { clip: rect(5px, 9999px, 40px, 0); }
-  25% { clip: rect(40px, 9999px, 80px, 0); }
-  50% { clip: rect(80px, 9999px, 110px, 0); }
   100% { clip: rect(110px, 9999px, 160px, 0); }
 }
 
 /* ===== TERMINAL BOX ===== */
 .terminal {
-  width: 80%;
+  width: 85%;
   margin: 40px auto;
   border: 1px solid #00ff9c;
   border-radius: 6px;
@@ -81,21 +77,18 @@ canvas {
   background: rgba(0, 0, 0, 0.7);
 }
 
-.typing {
+/* ===== RUNNING QUOTE ===== */
+.running-text {
   font-size: 18px;
   white-space: nowrap;
   overflow: hidden;
-  border-right: 2px solid #00ff9c;
-  animation: typing 4s steps(60, end), blink .7s step-end infinite alternate;
+  box-sizing: border-box;
+  animation: slide 12s linear infinite;
 }
 
-@keyframes typing {
-  from { width: 0 }
-  to { width: 100% }
-}
-@keyframes blink {
-  from { border-color: transparent }
-  to   { border-color: #00ff9c }
+@keyframes slide {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
 }
 
 a {
@@ -106,7 +99,7 @@ a:hover {
   text-shadow: 0 0 20px white;
 }
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer {
   text-align: center;
   margin-top: 40px;
@@ -118,25 +111,28 @@ a:hover {
 
 <canvas id="matrix"></canvas>
 
-<div class="glitch" data-text="ARYA">ARYA</div>
+<div class="glitch" data-text="KAYDENZO">KAYDENZO</div>
 
 <div class="terminal">
-  <div class="typing">
-    > Accessing Arya's Underground Identity... <br>
+  <div class="running-text">
+    > Quote: "Isi quotesmu di sini, panjang pun tetap jalan semua → tinggal ganti kalimat ini."
+  </div>
+  
+  <br><br>
+  <div>
     > Status: ACTIVE <br>
-    > Role: Coder, Bot Developer, Dark Mode Enthusiast<br>
-    > Bio: “Aku bukan hacker, aku cuma ngerti cara kerja digital.”<br>
+    > Role: Coder, Bot Developer, Digital Explorer <br>
   </div>
 </div>
 
 <div class="terminal">
   <h3>> Social Links</h3>
-  <p>Instagram: <a href="https://instagram.com/USERNAME">@USERNAME</a></p>
-  <p>Telegram: <a href="https://t.me/USERNAME">@USERNAME</a></p>
+  <p>GitHub: <a href="https://github.com/YOUR_GITHUB">YOUR_GITHUB</a></p>
+  <p>Telegram: <a href="https://t.me/YOUR_TELEGRAM">YOUR_TELEGRAM</a></p>
 </div>
 
 <div class="footer">
-  © 2025 Arya Underground Network
+  © 2025 Kaydenzo Underground Network
 </div>
 
 <script>
@@ -150,8 +146,8 @@ canvas.width = window.innerWidth;
 const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*-+=@#$%&";
 const fontSize = 16;
 const columns = canvas.width / fontSize;
-
 const drops = [];
+
 for (let i = 0; i < columns; i++) drops[i] = 1;
 
 function draw() {
